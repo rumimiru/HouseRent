@@ -1,0 +1,296 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  scroll-behavior: smooth;
+}
+
+/* =========================
+   THEME VARIABLES
+========================= */
+:root {
+  /* Primary Palette */
+  --primary: #7f1d1d;
+  --primary-dark: #4a0f14;
+  --primary-light: #a43d3d;
+  --primary-foreground: #fff7ed;
+  --accent: #b4534d;
+
+  /* Backgrounds */
+  --bg-main: #fff7f7;
+  --bg-card: #ffffff;
+  --bg-soft: #f6dede;
+  --nav-bg: #5f1118;
+  --nav-surface: rgba(255, 247, 237, 0.1);
+  --nav-text: #fff7ed;
+  --nav-muted: #f3d9d4;
+  --nav-border: rgba(255, 247, 237, 0.2);
+
+  /* Aliases for older code / components */
+  --bg: var(--bg-main);
+  --surface: var(--bg-card);
+  --surface-2: var(--bg-soft);
+
+
+  /* Text Colors */
+  --text-main: #2a1114;
+  --text-muted: #6f4b4f;
+  --text-soft: #4b262a;
+  --muted: var(--text-muted);
+
+  /* Borders & Effects */
+  --border: #e7c9cc;
+  --shadow: 0 8px 24px rgba(95, 17, 24, 0.1);
+
+  /* Status Colors */
+  --success: #22c55e;
+  --warning: #facc15;
+  --error: #ef4444;
+  --info: #7f1d1d;
+}
+
+/* =========================
+   BASE STYLES
+========================= */
+body {
+  background: linear-gradient(
+  to bottom,
+  #fff7f7,
+  #f6dede
+);
+  color: var(--text-main);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Links */
+a {
+  color: var(--primary-light);
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary);
+}
+
+/* Buttons (global fallback if not using Tailwind) */
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+/* Inputs */
+input, textarea, select {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 10px 12px;
+  border-radius: 10px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9b7377;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(127, 29, 29, 0.18);
+}
+
+/* =========================
+   LAYOUT UTILITIES
+========================= */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.flex {
+  display: flex;
+}
+
+.center {
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* =========================
+   CARD SYSTEM
+========================= */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, border 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary-light);
+}
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+h1, h2, h3, h4 {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+p {
+  color: var(--text-soft);
+}
+
+/* Muted text */
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* =========================
+   BUTTON SYSTEM
+========================= */
+.btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary-light);
+}
+
+/* =========================
+   SCROLLBAR (modern look)
+========================= */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-soft);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+/* =========================
+   UTILITY ANIMATIONS
+========================= */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   FULL SCREEN HELPERS
+========================= */
+.full-screen {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Custom Select Styling */
+select {
+  background-color: var(--bg-card);
+  color: var(--text-main) !important;
+  border: 1px solid var(--border);
+
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  cursor: pointer;
+}
+
+/* Dropdown options */
+select option {
+  background: #fff7f7;
+  color: var(--text-main);
+}
+
+/* Selected/hovered option */
+select option:checked {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+select:invalid {
+  color: #9b7377;
+}
+
+/* Placeholder text */
+input::placeholder,
+textarea::placeholder {
+  color: #9b7377;
+  opacity: 1;
+}
+
